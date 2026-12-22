@@ -6,6 +6,13 @@ class SplashView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: SplashViewBody());
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    return Scaffold(
+      body: SplashViewBody(
+        screenHeight: screenHeight,
+        screenWidth: screenWidth,
+      ),
+    );
   }
 }
