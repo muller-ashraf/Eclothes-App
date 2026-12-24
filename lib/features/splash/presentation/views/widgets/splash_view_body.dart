@@ -1,6 +1,8 @@
 import 'package:e_clothes/core/utils/assets.dart';
+import 'package:e_clothes/core/utils/views_name_router.dart';
 import 'package:e_clothes/features/splash/presentation/views/widgets/sliding_text.dart';
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashViewBody extends StatefulWidget {
   const SplashViewBody({
@@ -25,9 +27,9 @@ class _SplashViewBodyState extends State<SplashViewBody>
   void initState() {
     super.initState();
     initSlidingAnimation();
-  }
 
-  
+    navigationToHome();
+  }
 
   @override
   void dispose() {
@@ -56,23 +58,27 @@ class _SplashViewBodyState extends State<SplashViewBody>
     );
   }
 
-
-
   void initSlidingAnimation() {
     animationController = AnimationController(
       vsync: this,
       duration: Duration(seconds: 1),
     );
-    
+
     slidingAnimation = Tween<Offset>(
       begin: Offset(3, 0),
       end: Offset.zero,
     ).animate(animationController);
-    
+
     slidingAnimation2 = Tween<Offset>(
       begin: Offset(-3, 0),
       end: Offset.zero,
     ).animate(animationController);
     animationController.forward();
+  }
+
+  Future<void> navigationToHome() async {
+    await Future.delayed(const Duration(milliseconds:2500 ));
+    if (!mounted) return;
+    context.go(ViewsName.homehView);
   }
 }
