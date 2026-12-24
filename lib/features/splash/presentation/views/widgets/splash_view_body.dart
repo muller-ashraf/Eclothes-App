@@ -20,20 +20,14 @@ class _SplashViewBodyState extends State<SplashViewBody>
     with SingleTickerProviderStateMixin {
   late AnimationController animationController;
   late Animation<Offset> slidingAnimation;
+  late Animation<Offset> slidingAnimation2;
   @override
   void initState() {
     super.initState();
-    animationController = AnimationController(
-      vsync: this,
-      duration: Duration(seconds: 1),
-    );
-
-    slidingAnimation = Tween<Offset>(
-      begin: Offset(0, 2),
-      end: Offset.zero,
-    ).animate(animationController);
-    animationController.forward();
+    initSlidingAnimation();
   }
+
+  
 
   @override
   void dispose() {
@@ -54,8 +48,31 @@ class _SplashViewBodyState extends State<SplashViewBody>
           fit: BoxFit.contain,
         ),
         SizedBox(height: widget.screenHeight * 0.01),
-        SplashSlidingText(slidingAnimation: slidingAnimation),
+        SplashSlidingText(
+          slidingAnimation: slidingAnimation,
+          slidingAnimation2: slidingAnimation2,
+        ),
       ],
     );
+  }
+
+
+
+  void initSlidingAnimation() {
+    animationController = AnimationController(
+      vsync: this,
+      duration: Duration(seconds: 1),
+    );
+    
+    slidingAnimation = Tween<Offset>(
+      begin: Offset(3, 0),
+      end: Offset.zero,
+    ).animate(animationController);
+    
+    slidingAnimation2 = Tween<Offset>(
+      begin: Offset(-3, 0),
+      end: Offset.zero,
+    ).animate(animationController);
+    animationController.forward();
   }
 }
